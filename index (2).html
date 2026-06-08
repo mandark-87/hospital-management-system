@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare — Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">🏥</span>
+        <span class="brand-name">Medi<span>Care</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('doctors')">Doctors</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('appointments')">Book</a></li>
+        <li id="dashNavItem" style="display:none">
+            <a href="#" class="nav-link" onclick="showSection('dashboard')">My Appointments</a>
+        </li>
+        <li id="loginNavItem">
+            <a href="#" class="nav-btn nav-btn-outline" onclick="showSection('login')">Login</a>
+        </li>
+        <li id="registerNavItem">
+            <a href="#" class="nav-btn" onclick="showSection('register')">Register</a>
+        </li>
+        <li id="logoutNavItem" style="display:none">
+            <button class="nav-btn nav-btn-danger" onclick="logout()">Logout</button>
+        </li>
+    </ul>
+</nav>
+
+<main id="mainContent">
+
+    <!-- ===== HOME ===== -->
+    <section id="homeSection" class="section active">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="hero-tag">⚕️ &nbsp; Trusted Healthcare Platform</div>
+                <h1 class="hero-title">
+                    Your Health,<br>
+                    Our <span class="highlight">Priority</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Book appointments with top specialists instantly.
+                    No waiting lines, no phone calls — just seamless care.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="showSection('register')">
+                        Get Started Free →
+                    </button>
+                    <button class="btn btn-outline" onclick="showSection('doctors')">
+                        Browse Doctors
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <p class="hero-card-title">Live Hospital Stats</p>
+                <div class="stat-grid">
+                    <div class="stat">
+                        <span class="stat-num">50+</span>
+                        <span class="stat-label">Doctors</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">1k+</span>
+                        <span class="stat-label">Patients</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">15+</span>
+                        <span class="stat-label">Specialties</span>
+                    </div>
+                </div>
+                <div class="doctor-preview">
+                    <div class="doctor-preview-item">
+                        <div class="doc-avatar-sm">👨‍⚕️</div>
+                        <div class="doc-info-sm">
+                            <div class="doc-name">Dr. Ramesh Kumar</div>
+                            <div class="doc-spec">Cardiologist</div>
+                        </div>
+                        <div class="doc-available"></div>
+                    </div>
+                    <div class="doctor-preview-item">
+                        <div class="doc-avatar-sm">👩‍⚕️</div>
+                        <div class="doc-info-sm">
+                            <div class="doc-name">Dr. Priya Sharma</div>
+                            <div class="doc-spec">Neurologist</div>
+                        </div>
+                        <div class="doc-available"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <p class="section-label">Why MediCare</p>
+            <h2 class="section-title">Everything you need, in one place</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📅</span>
+                    <h3>Instant Booking</h3>
+                    <p>Book appointments in under 2 minutes, any time of day.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">👨‍⚕️</span>
+                    <h3>Expert Doctors</h3>
+                    <p>All doctors are verified specialists with proven experience.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Fully Secure</h3>
+                    <p>Your health data is encrypted end-to-end and protected.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Any Device</h3>
+                    <p>Works perfectly on mobile, tablet, and desktop.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DOCTORS ===== -->
+    <section id="doctorsSection" class="section" style="display:none">
+        <div class="page-header">
+            <h2>Our Specialists</h2>
+            <p>Find the right doctor for your needs</p>
+        </div>
+        <div class="filter-bar">
+            <input type="text" id="doctorSearch" placeholder="🔍  Search by name..."
+                   class="search-input" oninput="filterDoctors()">
+            <select id="specialtyFilter" class="filter-select" onchange="filterDoctors()">
+                <option value="">All Specialties</option>
+            </select>
+        </div>
+        <div class="doctors-grid" id="doctorsGrid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+    </section>
+
+    <!-- ===== REGISTER ===== -->
+    <section id="registerSection" class="section" style="display:none">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create Account</h2>
+                <p>Join MediCare to book appointments instantly</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="regName" placeholder="Mandar Patil" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="regPhone" placeholder="9876543210" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="regEmail" placeholder="mandar@email.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="regGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="regDOB">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <div class="input-group">
+                        <input type="password" id="regPassword" placeholder="Min 6 characters" required>
+                        <button type="button" class="toggle-pass" onclick="togglePassword('regPassword')">👁</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="regAddress" placeholder="Hubli, Karnataka..." rows="2"></textarea>
+                </div>
+                <div id="registerAlert" class="alert" style="display:none"></div>
+                <button type="submit" class="btn btn-primary btn-full" onclick="registerPatient(event)">
+                    Create Account →
+                </button>
+                <p class="form-footer">
+                    Already have an account? <a href="#" onclick="showSection('login')">Login here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== LOGIN ===== -->
+    <section id="loginSection" class="section" style="display:none">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Welcome Back</h2>
+                <p>Login to manage your appointments</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="mandar@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" placeholder="Your password" required>
+                        <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword')">👁</button>
+                    </div>
+                </div>
+                <div id="loginAlert" class="alert" style="display:none"></div>
+                <button type="submit" class="btn btn-primary btn-full" onclick="loginPatient(event)">
+                    Login →
+                </button>
+                <p class="form-footer">
+                    New patient? <a href="#" onclick="showSection('register')">Register here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== BOOK APPOINTMENT ===== -->
+    <section id="appointmentsSection" class="section" style="display:none">
+        <div class="page-header">
+            <h2>Book Appointment</h2>
+            <p>Choose your doctor and preferred time slot</p>
+        </div>
+        <div id="notLoggedIn" class="info-box" style="display:none">
+            <p style="font-size:2rem; margin-bottom:1rem">🔒</p>
+            <p>Please <a href="#" onclick="showSection('login')">login</a> to book an appointment.</p>
+        </div>
+        <div id="bookingForm" style="display:none">
+            <form class="booking-form">
+                <div class="form-group">
+                    <label>Select Doctor</label>
+                    <select id="bookDoctor" onchange="loadSlots()" class="filter-select" style="width:100%">
+                        <option value="">Choose a doctor...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" id="bookDate" onchange="loadSlots()"
+                           style="width:100%; padding:0.8rem 1rem; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:var(--font-body); font-size:0.92rem; outline:none;">
+                </div>
+                <div class="form-group" id="slotsContainer" style="display:none">
+                    <label>Available Time Slots</label>
+                    <div class="slots-grid" id="slotsGrid"></div>
+                </div>
+                <div class="form-group">
+                    <label>Symptoms / Reason for Visit</label>
+                    <textarea id="bookSymptoms" placeholder="Describe your symptoms briefly..."
+                              rows="3" style="width:100%; padding:0.8rem 1rem; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:var(--font-body); font-size:0.92rem; outline:none; resize:vertical;"></textarea>
+                </div>
+                <div id="bookAlert" class="alert" style="display:none"></div>
+                <button type="button" class="btn btn-primary btn-full" onclick="bookAppointment()">
+                    Confirm Booking →
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="dashboardSection" class="section" style="display:none">
+        <div class="page-header">
+            <h2>My Appointments</h2>
+            <p id="welcomeUser">Welcome back!</p>
+        </div>
+        <div class="appointments-list" id="appointmentsList"></div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>🏥 <span>MediCare</span> Hospital System &nbsp;|&nbsp; Built with HTML · CSS · JS · Python · MySQL</p>
+    <p style="margin-top:0.3rem; font-size:0.78rem; opacity:0.5">3-Tier Architecture · BCA Final Year Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
