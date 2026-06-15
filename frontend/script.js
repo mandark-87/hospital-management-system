@@ -25,7 +25,7 @@
 
 // Base URL of our Python Flask backend
 // When developing locally, Flask runs on port 5000
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://54.66.41.76/api';
 
 // WHAT IS localStorage?
 // A mini-database in the browser.
