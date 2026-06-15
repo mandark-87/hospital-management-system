@@ -24,10 +24,10 @@ import os  # os = operating system module, lets us read environment variables
 # Format: mysql+pymysql://username:password@host:port/database_name
 
 DB_CONFIG = {
-    'host':     'sql12.freesqldatabase.com',
-    'user':     'sql12829731',
-    'password': 'Mandark@8747',  # from step 1
-    'database': 'sql12829731',
+    'host':     'localhost',
+    'user':     'root',
+    'password': 'Hospital@123',
+    'database': 'hospital_db',
     'port':      3306
 }
 
