@@ -185,3 +185,4 @@ INSERT INTO admin (username, password, email) VALUES
 -- 7. INSERT INTO (seed data)
 -- 8. JOIN queries (preview)
 -- ============================================================
+SELECT * from patients where gender="female";
