@@ -21,6 +21,14 @@ from flask_sqlalchemy import SQLAlchemy  # ORM for database
 from flask_cors import CORS              # Allow frontend to talk to backend
 from config import Config                # Our settings file
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = Flask(__name__)
+
+app.config.from_object(Config)
+
 # Import all route files (we'll create these next)
 from routes.patients import patients_bp
 from routes.doctors import doctors_bp
